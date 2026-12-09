@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Behind the Beat</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#19332e;font:18px/1.65 Georgia,serif}header{background:#13342f;color:#fff8e9;padding:clamp(32px,8vw,100px) max(6vw,calc((100vw - 900px)/2))}h1{font:600 clamp(55px,9vw,112px)/.98 Georgia;margin:0;letter-spacing:-.055em}header p{font-size:clamp(20px,3vw,30px);max-width:580px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#ffcf82}main{max-width:780px;padding:20px 24px 80px;margin:auto}h2{font:600 clamp(26px,4vw,39px)/1.1 Georgia;margin:1.6em 0 .5em;letter-spacing:-.025em}a{color:#146758;text-underline-offset:4px}table{border-collapse:collapse;font-size:.9em}td,th{padding:10px;border-bottom:1px solid #cac9bb;text-align:left}aside{background:#e4eee7;border-left:4px solid #397566;padding:8px 24px 24px;margin:30px 0}aside h2{margin-top:.6em}math[display=block]{max-width:100%;overflow-x:auto}</style><header><h1>Behind the Beat</h1><p>Steering a generative drummer with a pianist’s head and torso</p><nav><a href="#from-foot-taps-to-a-triangle-of-feels">Movement mapping</a><a href="#listen">Listening example</a><a href="Behind_the_Beat.pdf">Download paper</a></nav></header><main>
+<h2 class="unnumbered" id="abstract">Abstract</h2>
+<p>A pianist can lean into a phrase or mark a subdivision with a nod
+while both hands are occupied. Behind the Beat lets a player hear what
+those movements communicate to a generative drummer. Two wearable
+sensors steer the accompaniment between a swung brush ballad and a funk
+groove. Sustained stillness leaves a quiet hi-hat on beats two and four.
+To make both the transitions between grooves and the positions between
+them playable, we trained a score predictor using paths through recorded
+drum performances. We describe how playing the instrument shaped the
+movement mapping and how listening to held positions changed the model.
+Our larger aim is to help musicians explore gestures that other players
+might read in rehearsal. Whether practice with the system improves
+communication between people remains an open question.</p>
+<h2 class="unnumbered" id="movement-as-a-musical-cue">Movement as a
+musical cue</h2>
+<p>This project began with an observation by one of the authors, a
+pianist. In our account below, playing observations come from that
+performer. When improvising, he often swayed with a long phrase and
+nodded when attending to a particular subdivision. Sometimes the nod
+continued inside the sway. We wondered what he might discover about
+those gestures if a drummer responded to them. An audible response lets
+him repeat a movement, bring it forward, or let it recede on the next
+phrase. The mapping gives him one interpretation of the gesture. A human
+partner can also draw on gaze, breath, musical context, and experience
+playing together.</p>
+<p>Interactive drum machines already give performers ways to explore a
+family of rhythms. Tokui’s RhythmVAE, for example, places this control
+on an XY pad. Haki and colleagues take a different approach, deriving a
+drum accompaniment from the rhythm an instrumentalist plays. The
+practical distinction for our player is easiest to hear during a rest.
+He can finish a piano phrase, begin nodding while his hands are still,
+and steer the drums toward funk before playing his next note. The system
+can respond because it receives a continuous movement signal. It does
+not need to infer what note will come next. [<a
+href="https://arxiv.org/abs/2004.01525">Tokui</a>; <a
+href="https://repositori.upf.edu/items/bf9449bf-9481-4c98-b075-0fadc9723017">Haki
+et al.</a>]</p>
+<p>Grond and colleagues made clarinetists’ ancillary gestures audible so
+listeners could examine the relationship between posture and
+performance. Here the player hears that relationship while the phrase is
+still unfolding, in a drum part over which he can keep improvising. That
+difference matters for design. A display can reveal every small movement
+and still be useful for analysis. A drummer that follows every
+adjustment of posture can be hard to play with. [<a
+href="https://doi.org/10.1007/978-3-642-12553-9_15">Grond et
+al.</a>]</p>
+<h2 class="unnumbered" id="from-foot-taps-to-a-triangle-of-feels">From
+foot taps to a triangle of feels</h2>
+<p>In the first mapping the pianist tapped one foot to set the tempo.
+While trying it, he found himself listening for whether the system had
+understood his tapping, even as he tried to shape a phrase. Because
+keeping the clock took attention away from that phrase, we set the tempo
+before playing. This gave up live tempo control and freed the second
+sensor for a different job.</p>
+<p>A head sensor alone picks up rotation when the whole upper body
+sways. Moving the second sensor to the upper torso gave us a reference
+for how the two move together. At the piano, the player records three
+six-second calibration examples: stillness, sway, and nodding. Stillness
+establishes the resting bias and noise level of each sensor. For the two
+moving examples, we measure how rotational energy is distributed across
+the six gyroscope axes and how strongly pairs of axes move together. We
+normalize this pattern by total energy, keeping overall movement
+strength as a separate measurement. During playing, the Max patch
+compares a recent window of motion with the two examples. A nod can
+resemble the nod example even when the chest moves with it.</p>
+<p>The two moving examples define the base of a triangle, with brush
+ballad on the left and funk on the right. A line between them alone
+gives the player no way to ask the drummer for space while keeping time.
+The third corner answers that musical need. Sustained stillness
+gradually leaves a quiet hat on two and four, so the player can let a
+phrase settle and still hear where to re-enter. Small motion can occupy
+an interior position. The player does not have to choose a corner on
+every beat.</p>
+<p>Wessel and Wright argue that the relationship between action and
+musical response must be learnable. Two playing observations helped us
+distinguish recognizing a gesture from deciding how quickly the music
+should follow it. [<a
+href="https://doi.org/10.1162/014892602320582945">Wessel and
+Wright</a>]</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>During playing</strong></th>
+<th style="text-align: left;"><strong>Change to the
+mapping</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Small fluctuations kept moving the point
+near the center, even when the pianist intended to hold one feel.</td>
+<td style="text-align: left;">Require evidence for a new direction to
+persist briefly, and let the current region survive small
+fluctuations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A deliberate sway could end while the
+point was still near the middle.</td>
+<td style="text-align: left;">Give partial matches to the calibrated
+sway more reach. A comfortable sway can request the ballad without
+requiring exaggerated motion.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Once the mapping accepts a new direction, the drums can begin
+changing on the next update. A separate speed limit makes two bars the
+<em>minimum</em> time for a full ballad-to-funk crossing. A small change
+can travel a shorter distance. This preserves a way to lean into a feel
+while giving up the ability to jump instantly between endpoints. The
+synchronized performance excerpt shows the piano, the player’s movement,
+and the triangle together. We have not measured recognition rates across
+performers.</p>
+<h2 class="unnumbered" id="making-the-middle-playable">Making the middle
+playable</h2>
+<p>We used two listening tests throughout development. In a
+<em>sweep</em>, we moved the control slowly from one end to the other
+and listened for several instruments changing together at a narrow
+point. In a <em>hold</em>, we stopped at an interior position and played
+piano over the repeating phrase. A transition could pass the first test
+and still leave the pianist with a beat he would never choose to stay
+on.</p>
+<p>Our starting point was GrooVAE’s groove-transfer decoder. A drum
+score specifies which drums play at each rhythmic position. An embedding
+is a compact numerical representation derived from a reference
+performance. Given a score and an embedding, the decoder predicts
+whether each drum plays, its velocity, and its timing relative to the
+grid. The score strongly guides those predictions, but the decoder can
+add or omit hits. [<a
+href="https://proceedings.mlr.press/v97/gillick19a.html">Gillick et al.,
+2019</a>]</p>
+<p>Initially we blended the endpoint scores as well as their embeddings.
+Consider a pickup played only by the funk drummer. Its input value rises
+as the slider approaches funk. Several funk-only hits have exactly that
+same trajectory, although they serve different purposes in the phrase.
+During a slow sweep we heard groups of hits switch together. Spreading
+their changes across the sweep helped address the timing of those
+switches, but holding the slider exposed another problem. Some middle
+grooves sounded as though important notes from both parts had been
+muted. There was little in the training objective to explain what should
+take their place.</p>
+<p>We sought intermediate targets among two-bar performances in the
+Groove MIDI Dataset, a collection of 13.6 hours of drumming recorded on
+an electronic kit. A rhythm-similarity measure based on nonnegative
+matrix factorization let us connect nearby phrases in a graph. A
+retrieved midpoint gave us a target halfway along the slider. A path
+gave us several targets in order. Training on those positions asks the
+network to reconstruct actual phrases at multiple points between a given
+pair of endpoints. Neighboring phrases on the path come from the dataset
+and may come from different performances. The path is a proposed route
+through recordings, rather than a transition observed in a single
+take. [<a href="https://magenta.withgoogle.com/datasets/groove">Groove
+MIDI Dataset</a>]</p>
+<p>Better targets exposed a limitation in the input. If neither endpoint
+contained a pickup, their blended score supplied zero for it at every
+position. The decoder could still produce that pickup, but doing so
+required overriding the very input meant to specify the rhythm. We
+therefore trained a small network to predict the intermediate score
+itself. During training, the recorded phrases along each route supply
+reconstruction targets. During performance, the network receives the two
+endpoints and the slider position. Its proposed score and the blended
+embedding condition the decoder. The graph is needed only when preparing
+training examples.</p>
+<p>Repeating the hold test, the pianist preferred the learned score to
+the directly blended score. He could recognize the endpoints and found
+more intermediate positions where he wanted to keep playing. One way to
+hear the distinction is to follow the last beat of bar two across a
+sweep, then loop the middle. A pickup approaching the next downbeat can
+give the loop direction even when the total number of hits changes very
+little. This is a listening criterion, rather than a claim that every
+generated middle contains a pickup.</p>
+<aside id="listen"><h2>Listen to the learned score</h2><p>Choose two phrases, select <b>Learned-score blend</b>, and hold the slider halfway. Listen for how the second bar leads back into the first. These precomputed model outputs use earlier reference pairs from the dataset.</p><a href="listen.html">Open the groove player →</a></aside><h2 class="unnumbered" id="timing-and-variation">Timing and
+variation</h2>
+<p>A held position raised a second question. Even a satisfying two-bar
+groove can become conspicuously repetitive. Sampling the decoder lets
+successive phrases at one position differ. Raising variation gives the
+drummer more opportunities to surprise the player, at the cost of making
+the underlying groove harder to recognize.</p>
+<p>The pianist also heard generated hats land far enough off the
+subdivision to make it difficult to lock in. We retained part of the
+generated timing by moving each onset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+a fraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+toward its grid position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>g</mi></msub><annotation encoding="application/x-tex">t_g</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>=</mo><mi>t</mi><mo>−</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>=</mo><mn>0.4</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">for hats</mtext><mo>,</mo><mspace width="1.0em"></mspace><mn>0.2</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">for other hits</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">t&#39; = t - \alpha(t-t_g),\qquad
+ \alpha=0.4\ \text{for hats},\quad 0.2\ \text{for other hits}.</annotation></semantics></math>
+A hat generated 20 milliseconds late still plays 12 milliseconds late. A
+snare with the same offset plays 16 milliseconds late. This adjustment
+lets the hats articulate the subdivision while preserving some of the
+drummer’s placement.</p>
+<h2 class="unnumbered" id="discussion-and-future-work">Discussion and
+future work</h2>
+<p>The instrument offers a musician practicing alone a way to explore
+the visible part of a phrase. A pianist can play the same notes twice,
+keep the torso sway both times, and add a nod on the second pass.
+Hearing when the drums begin to change gives the player something
+specific to attend to: whether that subdivision was present in the body,
+how long it lasted, and whether it continued through the rest. This is
+useful even when the drummer reads a gesture differently than the player
+intended. The player can repeat the gesture and listen for what the
+mapping picked up.</p>
+<p>There is a reason to test whether that experience carries into
+rehearsal. Bishop and Goebl found that musicians could extract beat
+timing from a leader’s head gesture at a cued entrance. Chang and
+colleagues found that visual contact strengthened leadership effects in
+the body sway of string quartets. Both concern relations between people
+who share a musical task. Our drummer has a narrower vocabulary: a sway
+toward the piano might shape a phrase, accompany a reach for the keys,
+or communicate nothing to a partner. The patch can assign the same sound
+to all three. A player who learns to steer it precisely might simply
+have learned its thresholds. [<a
+href="https://doi.org/10.1007/s00426-017-0893-3">Bishop and Goebl</a>;
+<a
+href="https://trainorlab.mcmaster.ca/publications/ChangLivingstoneBosnyakTrainor2017">Chang
+et al.</a>]</p>
+<p>We would test transfer with duos at a held note or a re-entry, where
+a partner has a musical reason to look up. Before and after practice,
+each pianist could cue an entrance with the electronic drummer silent.
+We could compare the partner’s entrance timing and account of the cue
+with those of duos given equal rehearsal time with a fixed drum loop.
+Asking the pianist how much attention the mapping demanded would matter
+as much as measuring synchronization. A mapping that teaches larger,
+easier-to-detect movements could still interfere with the phrasing those
+movements were meant to support.</p>
+<p>This application suggests a role for generative music in rehearsal.
+The player chooses two grooves and shapes their relationship over time.
+The model supplies details the pianist has neither hand free to play.
+Its value depends on how well those details let the pianist hear the
+consequences of a gesture. A human drummer can interpret a hesitation,
+initiate a change, or deliberately let a cue pass. Those are precisely
+the decisions that make playing together a richer test of what a gesture
+communicates.</p>
+</main></html>
