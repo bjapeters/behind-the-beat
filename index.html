@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Behind the Beat</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#19332e;font:18px/1.65 Georgia,serif}header{background:#13342f;color:#fff8e9;padding:clamp(32px,8vw,100px) max(6vw,calc((100vw - 900px)/2))}h1{font:600 clamp(55px,9vw,112px)/.98 Georgia;margin:0;letter-spacing:-.055em}header p{font-size:clamp(20px,3vw,30px);max-width:580px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#ffcf82}main{max-width:780px;padding:20px 24px 80px;margin:auto}h2{font:600 clamp(26px,4vw,39px)/1.1 Georgia;margin:1.6em 0 .5em;letter-spacing:-.025em}a{color:#146758;text-underline-offset:4px}table{border-collapse:collapse;font-size:.9em}td,th{padding:10px;border-bottom:1px solid #cac9bb;text-align:left}aside{background:#e4eee7;border-left:4px solid #397566;padding:8px 24px 24px;margin:30px 0}aside h2{margin-top:.6em}math[display=block]{max-width:100%;overflow-x:auto}</style><header><h1>Behind the Beat</h1><p>Steering a generative drummer with a pianist’s head and torso</p><nav><a href="#from-foot-taps-to-a-triangle-of-feels">Movement mapping</a><a href="#listen">Listening example</a><a href="Behind_the_Beat.pdf">Download paper</a></nav></header><main>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Behind the Beat</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#19332e;font:18px/1.65 Georgia,serif}header{background:#13342f;color:#fff8e9;padding:clamp(32px,8vw,100px) max(6vw,calc((100vw - 900px)/2))}h1{font:600 clamp(55px,9vw,112px)/.98 Georgia;margin:0;letter-spacing:-.055em}header p{font-size:clamp(20px,3vw,30px);max-width:580px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#ffcf82}main{max-width:780px;padding:20px 24px 80px;margin:auto}h2{font:600 clamp(26px,4vw,39px)/1.1 Georgia;margin:1.6em 0 .5em;letter-spacing:-.025em}a{color:#146758;text-underline-offset:4px}table{border-collapse:collapse;font-size:.9em}td,th{padding:10px;border-bottom:1px solid #cac9bb;text-align:left}aside{background:#e4eee7;border-left:4px solid #397566;padding:8px 24px 24px;margin:30px 0}aside h2{margin-top:.6em}math[display=block]{max-width:100%;overflow-x:auto}.aud{margin:.3em;padding:.65em 1em;border:1px solid #21534a;border-radius:6px;background:#fff;color:#183e36;cursor:pointer}.aud[aria-pressed=true]{background:#21534a;color:white}summary{margin:16px 0;cursor:pointer}iframe{width:100%;height:740px;border:0}</style><header><h1>Behind the Beat</h1><p>Steering a generative drummer with a pianist’s head and torso</p><nav><a href="#from-foot-taps-to-a-triangle-of-feels">Movement mapping</a><a href="#listen">Listening example</a><a href="Behind_the_Beat.pdf">Download paper</a></nav></header><main>
 <h2 class="unnumbered" id="abstract">Abstract</h2>
 <p>A pianist can lean into a phrase or mark a subdivision with a nod
 while both hands are occupied. Behind the Beat lets a player hear what
@@ -12,7 +12,7 @@ movement mapping and how listening to held positions changed the model.
 Our larger aim is to help musicians explore gestures that other players
 might read in rehearsal. Whether practice with the system improves
 communication between people remains an open question.</p>
-<h2 class="unnumbered" id="movement-as-a-musical-cue">Movement as a
+<aside><h2>Hear the two reference phrases</h2><button class="aud" data-mode="a" data-step="0" data-q="20">Play jazz reference</button> <button class="aud" data-mode="b" data-step="8" data-q="20">Play funk reference</button></aside><h2 class="unnumbered" id="movement-as-a-musical-cue">Movement as a
 musical cue</h2>
 <p>This project began with an observation by one of the authors, a
 pianist. In our account below, playing observations come from that
@@ -171,7 +171,7 @@ sweep, then loop the middle. A pickup approaching the next downbeat can
 give the loop direction even when the total number of hits changes very
 little. This is a listening criterion, rather than a claim that every
 generated middle contains a pickup.</p>
-<aside id="listen"><h2>Listen to the learned score</h2><p>Choose two phrases, select <b>Learned-score blend</b>, and hold the slider halfway. Listen for how the second bar leads back into the first. These precomputed model outputs use earlier reference pairs from the dataset.</p><a href="listen.html">Open the groove player →</a></aside><h2 class="unnumbered" id="timing-and-variation">Timing and
+<aside id="listen"><h2>Hold the groove halfway</h2><p>Compare these two-bar model outputs at the same tempo. Listen for the pickup into the downbeat. These examples use an earlier jazz and funk reference pair.</p><button class="aud" data-mode="m" data-step="0" data-q="20">Play 0%</button> <button class="aud" data-mode="m" data-step="4" data-q="20">Play 50%</button> <button class="aud" data-mode="m" data-step="8" data-q="20">Play 100%</button><details><summary>Explore other grooves and slider positions</summary><iframe id="instrument" title="Groove player" src="listen.html"></iframe></details></aside><h2 class="unnumbered" id="timing-and-variation">Timing and
 variation</h2>
 <p>A held position raised a second question. Even a satisfying two-bar
 groove can become conspicuously repetitive. Sampling the decoder lets
@@ -192,7 +192,7 @@ A hat generated 20 milliseconds late still plays 12 milliseconds late. A
 snare with the same offset plays 16 milliseconds late. This adjustment
 lets the hats articulate the subdivision while preserving some of the
 drummer’s placement.</p>
-<h2 class="unnumbered" id="discussion-and-future-work">Discussion and
+<aside><h2>Compare timing on the same midpoint</h2><button class="aud" data-mode="m" data-step="4" data-q="0">Play generated timing</button> <button class="aud" data-mode="m" data-step="4" data-q="20">Play partial quantization</button></aside><h2 class="unnumbered" id="discussion-and-future-work">Discussion and
 future work</h2>
 <p>The instrument offers a musician practicing alone a way to explore
 the visible part of a phrase. A pianist can play the same notes twice,
@@ -234,4 +234,12 @@ consequences of a gesture. A human drummer can interpret a hesitation,
 initiate a change, or deliberately let a cue pass. Those are precisely
 the decisions that make playing together a richer test of what a gesture
 communicates.</p>
-</main></html>
+</main><script>
+const frame=document.querySelector('#instrument'), buttons=[...document.querySelectorAll('.aud')];
+let active,playing=false;
+function clear(){if(active){active.textContent=active.dataset.label;active.setAttribute('aria-pressed','false');active=null}}
+function setDoc(d,id,v){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new Event('input'))}
+for(const button of buttons){button.dataset.label=button.textContent;button.disabled=true;button.onclick=async()=>{const d=frame.contentDocument,p=d.getElementById('play'),same=active===button;if(p.disabled)return;if(p.textContent==='Stop drums')await p.onclick();clear();if(same)return;setDoc(d,'a',0);setDoc(d,'b',5);setDoc(d,'blend',button.dataset.step);setDoc(d,'mode',button.dataset.mode);setDoc(d,'q',button.dataset.q);d.getElementById('tone').checked=false;setDoc(d,'level',0);active=button;active.textContent=button.dataset.label.replace('Play','Stop');active.setAttribute('aria-pressed','true');await p.onclick();if(p.textContent!=='Stop drums')clear()}}
+function enable(){if(!frame.contentDocument?.getElementById('play')?.onclick)return;for(const b of buttons)b.disabled=false;frame.contentDocument.addEventListener('input',clear);frame.contentDocument.getElementById('play').addEventListener('click',clear)}
+frame.addEventListener('load',enable);enable();
+</script></html>
