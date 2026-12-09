@@ -169,7 +169,7 @@ sweep, then loop the middle. A pickup approaching the next downbeat can
 give the loop direction even when the total number of hits changes very
 little. This is a listening criterion, rather than a claim that every
 generated middle contains a pickup.</p>
-<aside id="listen"><h2>Hold the groove halfway</h2><p>Compare these two-bar model outputs at the same tempo. Listen for the pickup into the downbeat. These are development examples from the Groove MIDI Dataset. The player runs at 85 BPM with deterministic hits, 20% timing quantization and the tone gradient off for the three buttons. The edited performance references are in the model comparison below.</p><button class="aud" data-mode="m" data-step="0" data-q="20">Play 0%</button> <button class="aud" data-mode="m" data-step="4" data-q="20">Play 50%</button> <button class="aud" data-mode="m" data-step="8" data-q="20">Play 100%</button><details><summary>Explore other grooves and slider positions</summary><iframe id="instrument" title="Groove player" src="listen.html"></iframe></details></aside><h2 class="unnumbered" id="timing-and-variation">Timing and
+<aside id="listen"><h2>Hold the groove halfway</h2><p>Move between two early dataset references, then hold a blend and listen to the pickup into the downbeat. This player uses nine recorded blend positions at 85 BPM.</p><iframe id="instrument" title="Explore recorded grooves" src="listen.html"></iframe></aside><h2 class="unnumbered" id="timing-and-variation">Timing and
 variation</h2>
 <p>A held position raised a second question. Even a satisfying two-bar
 groove can become conspicuously repetitive. Sampling the decoder lets
@@ -242,7 +242,8 @@ function clear(){if(active){active.textContent=active.dataset.label;active.setAt
 function setDoc(d,id,v){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new Event('input'))}
 for(const button of buttons){button.dataset.label=button.textContent;button.disabled=true;button.onclick=async()=>{const d=frame.contentDocument,p=d.getElementById('play'),same=active===button;if(p.disabled)return;if(p.textContent==='Stop drums')await p.onclick();clear();if(same)return;setDoc(d,'a',0);setDoc(d,'b',5);setDoc(d,'blend',button.dataset.step);setDoc(d,'mode',button.dataset.mode);setDoc(d,'q',button.dataset.q);d.getElementById('tone').checked=false;setDoc(d,'level',0);active=button;active.textContent=button.dataset.label.replace('Play','Stop');active.setAttribute('aria-pressed','true');await p.onclick();if(p.textContent!=='Stop drums')clear()}}
 function enable(){if(!frame.contentDocument?.getElementById('play')?.onclick)return;for(const b of buttons)b.disabled=false;frame.contentDocument.addEventListener('input',clear);frame.contentDocument.getElementById('play').addEventListener('click',clear)}
-frame.addEventListener('load',()=>{const st=frame.contentDocument.createElement('style');st.textContent='body{background:#f4f5fc;color:#242743;margin:0 auto;padding:16px}h1{font-size:22px}button{background:#443c89}fieldset,select{border:1px solid #afb3cb;border-radius:8px}input[type=range]{accent-color:#494799}';frame.contentDocument.head.append(st);enable()});enable();
+function sizePlayer(){frame.style.height=(frame.contentDocument.body.offsetHeight+12)+'px'}
+frame.addEventListener('load',()=>{enable();new ResizeObserver(sizePlayer).observe(frame.contentDocument.body);sizePlayer()});enable();
 const decoderClips = [...document.querySelectorAll('audio')];
 for (const clip of decoderClips) {
     clip.addEventListener('play', () => {
