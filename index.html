@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Behind the Beat</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#19332e;font:18px/1.65 Georgia,serif}header{background:#13342f;color:#fff8e9;padding:clamp(32px,8vw,100px) max(6vw,calc((100vw - 900px)/2))}h1{font:600 clamp(55px,9vw,112px)/.98 Georgia;margin:0;letter-spacing:-.055em}header p{font-size:clamp(20px,3vw,30px);max-width:580px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#ffcf82}main{max-width:780px;padding:20px 24px 80px;margin:auto}h2{font:600 clamp(26px,4vw,39px)/1.1 Georgia;margin:1.6em 0 .5em;letter-spacing:-.025em}a{color:#146758;text-underline-offset:4px}table{border-collapse:collapse;font-size:.9em}td,th{padding:10px;border-bottom:1px solid #cac9bb;text-align:left}aside{background:#e4eee7;border-left:4px solid #397566;padding:8px 24px 24px;margin:30px 0}aside h2{margin-top:.6em}math[display=block]{max-width:100%;overflow-x:auto}.aud{margin:.3em;padding:.65em 1em;border:1px solid #21534a;border-radius:6px;background:#fff;color:#183e36;cursor:pointer}.aud[aria-pressed=true]{background:#21534a;color:white}summary{margin:16px 0;cursor:pointer}iframe{width:100%;height:740px;border:0}</style><header><h1>Behind the Beat</h1><p>Steering a generative drummer with a pianist’s head and torso</p><nav><a href="#from-foot-taps-to-a-triangle-of-feels">Movement mapping</a><a href="#listen">Listening example</a><a href="Behind_the_Beat.pdf">Download paper</a></nav></header><main>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Behind the Beat</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#19332e;font:18px/1.65 Georgia,serif}header{background:#13342f;color:#fff8e9;padding:clamp(32px,8vw,100px) max(6vw,calc((100vw - 900px)/2))}h1{font:600 clamp(55px,9vw,112px)/.98 Georgia;margin:0;letter-spacing:-.055em}header p{font-size:clamp(20px,3vw,30px);max-width:580px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#ffcf82}main{max-width:780px;padding:20px 24px 80px;margin:auto}h2{font:600 clamp(26px,4vw,39px)/1.1 Georgia;margin:1.6em 0 .5em;letter-spacing:-.025em}a{color:#146758;text-underline-offset:4px}table{border-collapse:collapse;font-size:.9em}td,th{padding:10px;border-bottom:1px solid #cac9bb;text-align:left}aside{background:#e4eee7;border-left:4px solid #397566;padding:8px 24px 24px;margin:30px 0}aside h2{margin-top:.6em}math[display=block]{max-width:100%;overflow-x:auto}.aud{margin:.3em;padding:.65em 1em;border:1px solid #21534a;border-radius:6px;background:#fff;color:#183e36;cursor:pointer}.aud[aria-pressed=true]{background:#21534a;color:white}summary{margin:16px 0;cursor:pointer}iframe{width:100%;height:740px;border:0}#decoder-update{border-top:1px solid #cac9bb;margin-top:48px}#decoder-update h3{margin-top:28px}.decoder-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.decoder-pair label{font:600 14px system-ui}.decoder-pair audio{display:block;width:100%;margin-top:6px}</style><header><h1>Behind the Beat</h1><p>Steering a generative drummer with a pianist’s head and torso</p><nav><a href="#from-foot-taps-to-a-triangle-of-feels">Movement mapping</a><a href="#listen">Listening example</a><a href="#decoder-update">Decoder comparison</a><a href="Behind_the_Beat.pdf">Download paper</a></nav></header><main>
 <h2 class="unnumbered" id="abstract">Abstract</h2>
 <p>A pianist can lean into a phrase or mark a subdivision with a nod
 while both hands are occupied. Behind the Beat lets a player hear what
@@ -110,8 +110,8 @@ changing on the next update. A separate speed limit makes two bars the
 <em>minimum</em> time for a full ballad-to-funk crossing. A small change
 can travel a shorter distance. This preserves a way to lean into a feel
 while giving up the ability to jump instantly between endpoints. The
-synchronized performance excerpt shows the piano, the player’s movement,
-and the triangle together. We have not measured recognition rates across
+performance combined the piano, the player’s movement,
+and the triangle display. We have not measured recognition rates across
 performers.</p>
 <h2 class="unnumbered" id="making-the-middle-playable">Making the middle
 playable</h2>
@@ -234,7 +234,15 @@ consequences of a gesture. A human drummer can interpret a hesitation,
 initiate a change, or deliberately let a cue pass. Those are precisely
 the decisions that make playing together a richer test of what a gesture
 communicates.</p>
-</main><script>
+<section id="decoder-update">
+<h2>After the performance, we retrained the decoder</h2>
+<p>The performance version used a decoder that we had fine-tuned with linearly blended endpoint scores. In Max, that same decoder received the scores from our learned predictor. After the presentation, we fine-tuned it again using the predictor’s soft hit grids as inputs. We froze the predictor and encoder. The targets were recorded drum phrases from the graph paths, with examples at the two endpoints as well.</p>
+<p>On 39 interior landmarks for held-out endpoint pairs, hit F1 rose from 0.546 to 0.568. Endpoint hits stayed almost identical to their targets, while endpoint reconstruction loss increased. These measures describe how closely the model reproduced the target recordings. In Max, the pianist preferred the retrained decoder when listening to the same brush-ballad and funk references.</p>
+<h3>Compare the same blend positions</h3>
+<p>Each pair uses the same references, score predictor, drum samples, and 82 BPM tempo. We turned off sampling and rendered the drums dry, with the same timing nudges and gain for both versions. Each clip repeats its two-bar phrase twice. At 25%, listen to the backbeat. At 75%, listen for how the kick and shaker divide up the groove.</p>
+<h3>25% toward funk</h3><div class="decoder-pair"><div><label for="original-25">Performance decoder</label><audio id="original-25" aria-label="Performance decoder at 25% toward funk" controls loop preload="none" src="decoder-original-25.mp3"></audio></div><div><label for="retrained-25">Retrained decoder</label><audio id="retrained-25" aria-label="Retrained decoder at 25% toward funk" controls loop preload="none" src="decoder-retrained-25.mp3"></audio></div></div><h3>50% toward funk</h3><div class="decoder-pair"><div><label for="original-50">Performance decoder</label><audio id="original-50" aria-label="Performance decoder at 50% toward funk" controls loop preload="none" src="decoder-original-50.mp3"></audio></div><div><label for="retrained-50">Retrained decoder</label><audio id="retrained-50" aria-label="Retrained decoder at 50% toward funk" controls loop preload="none" src="decoder-retrained-50.mp3"></audio></div></div><h3>75% toward funk</h3><div class="decoder-pair"><div><label for="original-75">Performance decoder</label><audio id="original-75" aria-label="Performance decoder at 75% toward funk" controls loop preload="none" src="decoder-original-75.mp3"></audio></div><div><label for="retrained-75">Retrained decoder</label><audio id="retrained-75" aria-label="Retrained decoder at 75% toward funk" controls loop preload="none" src="decoder-retrained-75.mp3"></audio></div></div>
+<p><a href="train_predicted_decoder.py">Read the decoder training code</a> · <a href="decoder-comparison-code.zip">Download the comparison code and weights</a></p>
+</section></main><script>
 const frame=document.querySelector('#instrument'), buttons=[...document.querySelectorAll('.aud')];
 let active,playing=false;
 function clear(){if(active){active.textContent=active.dataset.label;active.setAttribute('aria-pressed','false');active=null}}
@@ -242,4 +250,14 @@ function setDoc(d,id,v){const e=d.getElementById(id);e.value=v;e.dispatchEvent(n
 for(const button of buttons){button.dataset.label=button.textContent;button.disabled=true;button.onclick=async()=>{const d=frame.contentDocument,p=d.getElementById('play'),same=active===button;if(p.disabled)return;if(p.textContent==='Stop drums')await p.onclick();clear();if(same)return;setDoc(d,'a',0);setDoc(d,'b',5);setDoc(d,'blend',button.dataset.step);setDoc(d,'mode',button.dataset.mode);setDoc(d,'q',button.dataset.q);d.getElementById('tone').checked=false;setDoc(d,'level',0);active=button;active.textContent=button.dataset.label.replace('Play','Stop');active.setAttribute('aria-pressed','true');await p.onclick();if(p.textContent!=='Stop drums')clear()}}
 function enable(){if(!frame.contentDocument?.getElementById('play')?.onclick)return;for(const b of buttons)b.disabled=false;frame.contentDocument.addEventListener('input',clear);frame.contentDocument.getElementById('play').addEventListener('click',clear)}
 frame.addEventListener('load',enable);enable();
+const decoderClips = [...document.querySelectorAll('#decoder-update audio')];
+for (const clip of decoderClips) {
+    clip.addEventListener('play', () => {
+        for (const other of decoderClips) if (other !== clip) other.pause();
+        const grooveButton = frame.contentDocument?.getElementById('play');
+        if (grooveButton?.textContent === 'Stop drums') grooveButton.click();
+    });
+}
+for (const button of buttons) button.addEventListener('click', () => decoderClips.forEach(clip => clip.pause()));
+
 </script></html>
